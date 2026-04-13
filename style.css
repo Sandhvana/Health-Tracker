@@ -1,0 +1,508 @@
+/* ================================================
+   style.css — Vitals Health Tracker
+   Aesthetic: Earthy / organic editorial.
+   Palette: warm off-white, deep forest, sage, clay.
+   ================================================ */
+
+/* ── CSS Variables ── */
+:root {
+  --bg:          #f4f1ea;       /* warm parchment page background */
+  --surface:     #fffdf8;       /* card / form surfaces */
+  --forest:      #1e3a2f;       /* primary dark text & accents */
+  --sage:        #5a8a6e;       /* progress fill & highlights */
+  --sage-light:  #d4e8da;       /* progress track background */
+  --clay:        #c97d52;       /* accent / CTA button */
+  --clay-dark:   #a4603a;       /* button hover */
+  --muted:       #7a7060;       /* secondary text */
+  --border:      #ddd6c4;       /* subtle dividers */
+  --red:         #c95252;       /* delete / error */
+  --red-light:   #fdeaea;
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --shadow:      0 2px 16px rgba(30, 58, 47, 0.07);
+  --shadow-hover: 0 6px 28px rgba(30, 58, 47, 0.13);
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+  --transition:   0.22s ease;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--forest);
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.header {
+  background: var(--forest);
+  color: #fff;
+  padding: 2rem 1.5rem 1.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative circle behind header */
+.header::before {
+  content: '';
+  position: absolute;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: rgba(90, 138, 110, 0.18);
+  top: -100px; right: -80px;
+  pointer-events: none;
+}
+
+.header-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.logo-icon {
+  font-size: 22px;
+  line-height: 1;
+  filter: drop-shadow(0 0 6px rgba(255,255,255,0.4));
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: -0.5px;
+}
+
+.tagline {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+/* ── Layout Container ── */
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ── Section Titles ── */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--forest);
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+
+/* ── Stat Cards (summary bar) ── */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--shadow);
+  transition: box-shadow var(--transition);
+}
+
+.stat-card:hover { box-shadow: var(--shadow-hover); }
+
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--forest);
+  line-height: 1.1;
+}
+
+/* ── Water Progress ── */
+.water-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.water-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1rem;
+}
+
+.water-goal-label {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.4px;
+}
+
+/* Progress track (the grey background bar) */
+.progress-track {
+  background: var(--sage-light);
+  border-radius: 999px;
+  height: 42px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Animated fill */
+.progress-fill {
+  height: 100%;
+  background: var(--sage);
+  border-radius: 999px;
+  width: 0%;       /* JS sets this */
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 14px;
+  min-width: 72px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shimmer wave inside progress fill */
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.18) 50%,
+    transparent 100%
+  );
+  animation: shimmer 2.5s infinite;
+}
+
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.progress-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+/* ── Form Section ── */
+.form-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* Date field spans full width */
+.form .field:first-child { grid-column: 1 / -1; }
+/* Error and button span full width */
+.form-error, .btn-submit { grid-column: 1 / -1; }
+
+/* ── Field ── */
+.field { display: flex; flex-direction: column; gap: 6px; }
+
+.field-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.field-unit {
+  font-weight: 400;
+  text-transform: none;
+  font-size: 11px;
+  letter-spacing: 0;
+  color: #b0a898;
+}
+
+.field-input {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  padding: 10px 12px;
+  font-size: 15px;
+  font-family: var(--font-body);
+  color: var(--forest);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  width: 100%;
+}
+
+.field-input::placeholder { color: #c4bdb0; }
+
+.field-input:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(90, 138, 110, 0.15);
+}
+
+/* Remove number input arrows for cleaner look */
+.field-input[type="number"]::-webkit-inner-spin-button,
+.field-input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+.field-input[type="number"] { -moz-appearance: textfield; }
+
+/* ── Error message ── */
+.form-error {
+  font-size: 13px;
+  color: var(--red);
+  background: var(--red-light);
+  border-radius: var(--radius-sm);
+  padding: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--transition), padding var(--transition);
+}
+
+.form-error.visible {
+  max-height: 60px;
+  padding: 8px 12px;
+}
+
+/* ── Submit Button ── */
+.btn-submit {
+  background: var(--clay);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 3px 10px rgba(201,125,82,0.3);
+}
+
+.btn-submit:hover {
+  background: var(--clay-dark);
+  box-shadow: 0 5px 18px rgba(201,125,82,0.4);
+}
+
+.btn-submit:active { transform: scale(0.98); }
+
+.btn-icon {
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+  margin-top: -2px;
+}
+
+/* ── Log Section ── */
+.log-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.log-header .section-title { margin-bottom: 0; }
+
+/* Clear All button */
+.btn-clear {
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+}
+
+.btn-clear:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-light);
+}
+
+/* ── Empty State ── */
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--muted);
+}
+
+.empty-icon { font-size: 36px; display: block; margin-bottom: 10px; }
+
+/* ── Table ── */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.log-table thead {
+  background: var(--forest);
+  color: #fff;
+}
+
+.log-table th {
+  padding: 11px 14px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.log-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--forest);
+  vertical-align: middle;
+}
+
+/* Zebra striping */
+.log-table tbody tr:nth-child(even) { background: rgba(244,241,234,0.5); }
+.log-table tbody tr:last-child td { border-bottom: none; }
+
+/* Row hover highlight */
+.log-table tbody tr {
+  transition: background var(--transition);
+}
+.log-table tbody tr:hover { background: var(--sage-light); }
+
+/* Totals footer row */
+.totals-row td {
+  font-weight: 600;
+  background: rgba(90, 138, 110, 0.08);
+  border-top: 2px solid var(--sage-light);
+  font-size: 13px;
+  color: var(--sage);
+  border-bottom: none !important;
+}
+
+/* Delete row button */
+.btn-delete {
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  width: 28px; height: 28px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.btn-delete:hover {
+  background: var(--red-light);
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* ── Flash animation for new rows ── */
+@keyframes rowIn {
+  from { opacity: 0; transform: translateY(-8px); background: var(--sage-light); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.row-new { animation: rowIn 0.4s ease forwards; }
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.3px;
+}
+
+/* ================================================
+   Responsive — mobile breakpoint
+   ================================================ */
+@media (max-width: 560px) {
+  .stat-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  /* Date field no longer needs to span 2 (there's only 1 col) */
+  .form .field:first-child { grid-column: auto; }
+
+  .water-header { flex-direction: column; gap: 4px; }
+
+  .form-section,
+  .log-section,
+  .water-section {
+    padding: 1.25rem;
+  }
+
+  .logo-text { font-size: 24px; }
+}
+
+@media (max-width: 380px) {
+  .stat-cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-value { font-size: 18px; }
+}
